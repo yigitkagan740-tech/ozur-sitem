@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biricik Sevgilime ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe0ec, #fff0f5);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 22px;
+      border-radius: 30px;
+      width: 90%;
+      max-width: 430px;
+      box-shadow: 0 10px 35px #ff9ebd55;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cats {
+      font-size: 55px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #e84373;
+      font-size: 25px;
+      line-height: 1.4;
+    }
+
+    p {
+      color: #777;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 25px;
+      min-height: 65px;
+    }
+
+    button {
+      border: none;
+      padding: 14px 25px;
+      border-radius: 18px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.25s;
+    }
+
+    #yes {
+      background: #ff477e;
+      color: white;
+      transform: scale(1);
+    }
+
+    #no {
+      background: white;
+      color: #e84373;
+      border: 2px solid #ffb6cb;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .heart {
+      position: fixed;
+      color: #ff6b9d;
+      animation: float 5s linear infinite;
+      opacity: 0.7;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="first">
+    <div class="cats">🐱💕🐱</div>
+
+    <h1>
+      Seni çok kırdım...<br>
+      Lütfen beni affedebilir misin bebeğim? 😘🫰🏿
+    </h1>
+
+    <p>Minik bir özür, kocaman bir kalpten ❤️</p>
+
+    <div class="buttons">
+      <button id="yes" onclick="forgive()">Evet ❤️</button>
+      <button id="no" onclick="sayNo()">Hayır 🙈</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="second">
+    <div class="cats">😻💗🐱</div>
+
+    <h1 style="font-size: 30px;">
+      Beni affedeceğini biliyordum sevgilim ♥️
+    </h1>
+
+    <p>
+      Seni kırdığım için gerçekten çok üzgünüm.<br>
+      Bazen düşünmeden davranabiliyorum ama<br>
+      seni üzmek asla istemem.<br>
+      Sen benim için çok değerlisin, iyi ki varsın. ❤️
+    </p>
+  </div>
+
+  <script>
+    let size = 1;
+
+    function sayNo() {
+      size += 0.2;
+
+      document.getElementById("yes").style.transform =
+        `scale(${size})`;
+    }
+
+    function forgive() {
+      document.getElementById("first").classList.add("hidden");
+      document.getElementById("second").classList.remove("hidden");
+    }
+
+    // Uçuşan kalpler
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💗";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (15 + Math.random() * 25) + "px";
+      heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
